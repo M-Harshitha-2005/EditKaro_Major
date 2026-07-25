@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Editkaro.in - Social Media Marketing & Video Editing Agency" />
+  <title>Editkaro.in | Video Editing & SMM Agency</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    body { background-color: #0b0c10; color: #f3f3f3; line-height: 1.6; }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 6%; background: rgba(15, 16, 20, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 1000;
+      border-bottom: 1px solid #23242b;
+    }
+    .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: #4DD8C4; }
+    nav a {
+      color: #b7bac2; margin-left: 24px; text-decoration: none; font-weight: 500;
+      font-size: 0.95rem; transition: color 0.2s ease;
+    }
+    nav a:hover { color: #4DD8C4; }
+
+    section { padding: 70px 5%; max-width: 1200px; margin: auto; }
+
+    .hero {
+      text-align: center; padding: 120px 5% 70px;
+      background: radial-gradient(ellipse at top, rgba(77,216,196,0.08), transparent 60%);
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 18px; font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .hero p { font-size: 1.15rem; color: #a2a6b0; margin-bottom: 34px; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+    .newsletter-form, .contact-form { display: flex; gap: 10px; justify-content: center; max-width: 500px; margin: auto; }
+    .newsletter-form input, .contact-form input, .contact-form textarea {
+      width: 100%; padding: 13px 14px; border-radius: 8px;
+      border: 1px solid #2a2c35; background: #16171d; color: #fff;
+      font-size: 0.95rem;
+    }
+    .newsletter-form input:focus, .contact-form input:focus, .contact-form textarea:focus {
+      outline: none; border-color: #4DD8C4;
+    }
+    .btn {
+      padding: 13px 26px; background: #4DD8C4; color: #08221e; border: none;
+      border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.95rem;
+      transition: background 0.2s ease;
+    }
+    .btn:hover { background: #3fc4b1; }
+
+    h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; letter-spacing: -0.02em; }
+
+    /* Portfolio Section */
+    .filter-buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 34px; }
+    .filter-btn {
+      padding: 9px 18px; background: transparent; border: 1px solid #2a2c35;
+      color: #b7bac2; border-radius: 20px; cursor: pointer; font-size: 0.88rem;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .filter-btn.active, .filter-btn:hover { background: #4DD8C4; border-color: #4DD8C4; color: #08221e; }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+    .video-card {
+      background: #16171d; border: 1px solid #23242b; border-radius: 12px;
+      overflow: hidden; padding: 16px; text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .video-card:hover { transform: translateY(-4px); border-color: #4DD8C4; }
+    .video-card iframe { width: 100%; height: 180px; border: none; border-radius: 8px; }
+    .video-card h3 { margin-top: 12px; font-size: 1rem; font-weight: 600; }
+
+    /* About */
+    #about p { text-align: center; max-width: 700px; margin: auto; color: #a2a6b0; }
+    #about h3 { text-align: center; margin-top: 44px; font-size: 1.2rem; font-weight: 600; }
+
+    /* Team Section */
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; margin-top: 30px; }
+    .team-card {
+      background: #16171d; border: 1px solid #23242b; padding: 26px 20px;
+      border-radius: 12px; text-align: center; transition: transform 0.2s ease;
+    }
+    .team-card:hover { transform: translateY(-4px); }
+    .team-card img {
+      width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 14px;
+      border: 2px solid #4DD8C4; object-fit: cover;
+    }
+    .team-card h4 { font-size: 1.02rem; font-weight: 600; }
+
+    /* Contact Form */
+    .contact-form { flex-direction: column; }
+
+    #home h2, #portfolio h2, #about h2, #contact h2 { text-align: center; margin-bottom: 24px; }
+
+    footer {
+      text-align: center; padding: 28px; background: #0f1014; color: #6b6f7a;
+      margin-top: 40px; border-top: 1px solid #23242b; font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Editkaro.in</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HOME SECTION -->
+  <section id="home" class="hero">
+    <h1>Transforming Content into Viral Engagement</h1>
+    <p>High-converting video editing and social media marketing tailored for creators & brands.</p>
+    
+    <!-- Email Collector Form -->
+    <form id="emailCollectorForm" class="newsletter-form">
+      <input type="email" id="subscriberEmail" placeholder="Enter your email for updates..." required />
+      <button type="submit" class="btn">Subscribe</button>
+    </form>
+    <p id="emailMsg" style="margin-top: 10px; font-size: 0.9rem; color: #4DD8C4;"></p>
+  </section>
+
+  <!-- PORTFOLIO SECTION -->
+  <section id="portfolio">
+    <h2 style="text-align: center; margin-bottom: 20px;">Our Portfolio</h2>
+    <div class="filter-buttons">
+      <button class="filter-btn active" onclick="filterPortfolio('all')">All</button>
+      <button class="filter-btn" onclick="filterPortfolio('short-form')">Short Form</button>
+      <button class="filter-btn" onclick="filterPortfolio('long-form')">Long Form</button>
+      <button class="filter-btn" onclick="filterPortfolio('gaming')">Gaming</button>
+      <button class="filter-btn" onclick="filterPortfolio('football')">Football Edits</button>
+      <button class="filter-btn" onclick="filterPortfolio('ecommerce')">eCommerce Ads</button>
+      <button class="filter-btn" onclick="filterPortfolio('documentary')">Documentary</button>
+      <button class="filter-btn" onclick="filterPortfolio('color-grading')">Color Grading</button>
+      <button class="filter-btn" onclick="filterPortfolio('anime')">Anime</button>
+      <button class="filter-btn" onclick="filterPortfolio('ads')">Ads</button>
+    </div>
+
+    <div class="portfolio-grid" id="portfolioGrid">
+      <!-- Sample Video Items (Replace YouTube Embed src links with real portfolio work) -->
+      <div class="video-card" data-category="short-form">
+        <iframe src="https://www.youtube.com/embed/tgbNymZ7vqY" allowfullscreen></iframe>
+        <h3>Short Form Reel</h3>
+      </div>
+      <div class="video-card" data-category="gaming">
+        <iframe src="https://www.youtube.com/embed/tgbNymZ7vqY" allowfullscreen></iframe>
+        <h3>Gaming Highlights</h3>
+      </div>
+      <div class="video-card" data-category="football">
+        <iframe src="https://www.youtube.com/embed/tgbNymZ7vqY" allowfullscreen></iframe>
+        <h3>Football Edit</h3>
+      </div>
+      <div class="video-card" data-category="ecommerce">
+        <iframe src="https://www.youtube.com/embed/tgbNymZ7vqY" allowfullscreen></iframe>
+        <h3>eCommerce Promo</h3>
+      </div>
+      <div class="video-card" data-category="anime">
+        <iframe src="https://www.youtube.com/embed/tgbNymZ7vqY" allowfullscreen></iframe>
+        <h3>Anime AMV</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US SECTION -->
+  <section id="about">
+    <h2 style="text-align: center; margin-bottom: 10px;">About Us</h2>
+    <p style="text-align: center; max-width: 700px; margin: auto; color: #aaa;">
+      At Editkaro.in, our mission is to elevate digital stories. We empower brands, influencers, and creators with top-tier visual editing and strategic social media management.
+    </p>
+
+    <h3 style="text-align: center; margin-top: 40px;">Our Team</h3>
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="./Boy-2.jpeg" alt="Team Member">
+        <h4>Shiva</h4>
+        <p style="color: #888; font-size: 0.9rem;">Lead Video Editor</p>
+      </div>
+      <div class="team-card">
+        <img src="./girl.jpeg" alt="Team Member">
+        <h4>Swathi</h4>
+        <p style="color: #888; font-size: 0.9rem;">SMM Strategist</p>
+      </div>
+      <div class="team-card">
+        <img src="./Boy-1.jpeg" alt="Team Member">
+        <h4>Jeevan</h4>
+        <p style="color: #888; font-size: 0.9rem;">Colorist & FX Specialist</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT US SECTION -->
+  <section id="contact">
+    <h2 style="text-align: center; margin-bottom: 20px;">Contact Us</h2>
+    <form id="contactForm" class="contact-form">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Your Email" required />
+      <input type="tel" id="phone" placeholder="Your Phone Number" required />
+      <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+    <p id="contactMsg" style="text-align: center; margin-top: 10px; color: #4DD8C4;"></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Editkaro.in. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // --- Portfolio Filtering Logic ---
+    function filterPortfolio(category) {
+      const cards = document.querySelectorAll('.video-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+      
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // --- Google Sheet Web App Integration ---
+    // Replace this URL with your deployed Google Apps Script Web App URL
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzq4eYnBmVHiyzuDwC3gNPs_DGgpod9Ir1p73D9Rs94GYXrzu7WUjknnDI-MLlZU_MDtA/exec';
+
+    // Email Collector Form Handler
+    document.getElementById('emailCollectorForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('subscriberEmail').value;
+      const msg = document.getElementById('emailMsg');
+      
+      msg.textContent = "Submitting...";
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'newsletter', email: email })
+      })
+      .then(() => {
+        msg.textContent = "Successfully subscribed!";
+        document.getElementById('emailCollectorForm').reset();
+      })
+      .catch(err => {
+        msg.textContent = "Error submitting email. Please try again.";
+        console.error(err);
+      });
+    });
+
+    // Contact Form Handler
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const message = document.getElementById('message').value;
+      const msg = document.getElementById('contactMsg');
+
+      msg.textContent = "Sending message...";
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'contact', name, email, phone, message })
+      })
+      .then(() => {
+        msg.textContent = "Message sent successfully!";
+        document.getElementById('contactForm').reset();
+      })
+      .catch(err => {
+        msg.textContent = "Error sending message. Please try again.";
+        console.error(err);
+      });
+    });
+  </script>
+</body>
+</html>
